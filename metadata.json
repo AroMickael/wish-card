@@ -1,0 +1,6 @@
+{
+  "name": "Carte Souhait 3D",
+  "description": "Interactive 3D living gift card scene with Golden Ratio depth hierarchy, pointer parallax, card swapping, and custom message personalization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

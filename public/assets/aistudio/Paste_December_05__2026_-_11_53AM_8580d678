@@ -1,0 +1,936 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Living Gift Card Scene</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#004541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#115E59',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#612F1A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7D452F',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#DAE5E2',
+        'light-on-surface-variant': '#3F4947',
+        'light-outline': '#6F7977',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#1C1C19',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#8FD3CC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#8FD3CC',
+        'dark-on-primary': '#003734',
+        'dark-primary-container': '#115E59',
+        'dark-on-primary-container': '#91D5CE',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#51230F',
+        'dark-tertiary-container': '#7D452F',
+        'dark-on-tertiary-container': '#FFB89E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#3F4947',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#899391',
+        'dark-outline-variant': '#3F4947',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#216963',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-hover': '180ms',
+        'card-expand': '280ms',
+        'chip-select': '120ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+        'card-expand': '0ms',
+        'chip-select': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-expand': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'chip-select': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    dialog::backdrop {
+      background: rgba(28, 28, 25, 0.56);
+    }
+
+    .scene-stage {
+      perspective: 1600px;
+    }
+
+    .card-festive-pattern {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(226, 30, 73, 0.24) 1.5px, transparent 1.5px);
+      background-size: 28px 28px, 42px 42px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .card-back-pattern {
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(226, 30, 73, 0.06) 0px,
+          rgba(226, 30, 73, 0.06) 1px,
+          transparent 1px,
+          transparent 14px
+        );
+    }
+
+    @keyframes driftFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(var(--drift-x, 5px), var(--drift-y, -10px), 0); }
+    }
+
+    .scene-card {
+      position: absolute;
+      width: 440px;
+      height: 272px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition:
+        left 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        top 760ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 600ms ease,
+        filter 600ms ease;
+      will-change: left, top, transform, filter, opacity;
+      perspective: 1400px;
+    }
+
+    .scene-card.is-entering {
+      transition-delay: 140ms;
+    }
+
+    .scene-card:not(.is-active):hover {
+      filter: blur(0px) !important;
+      opacity: 1 !important;
+      z-index: 25 !important;
+    }
+
+    .card-drift {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      animation: driftFloat var(--drift-dur, 6.5s) ease-in-out infinite;
+      animation-delay: var(--drift-delay, 0s);
+      transform-style: preserve-3d;
+    }
+
+    .scene-card.is-active .card-drift {
+      animation: none;
+    }
+
+    .card-tilt {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene-card.is-active .card-tilt {
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .card-btn {
+      pointer-events: auto;
+      transform-style: preserve-3d;
+    }
+
+    .card-flip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-flip.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-face-front {
+      visibility: visible;
+      transition: visibility 0ms linear 180ms;
+    }
+
+    .card-flip.is-flipped .card-face-front {
+      visibility: hidden;
+      transition: visibility 0ms linear 360ms;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+      visibility: hidden;
+      transition: visibility 0ms linear 360ms;
+    }
+
+    .card-flip.is-flipped .card-face-back {
+      visibility: visible;
+      transition: visibility 0ms linear 180ms;
+    }
+
+    .scene-card[data-tier="far"] .card-front-text {
+      display: none;
+    }
+
+    @keyframes glintSweep {
+      0% { transform: translateX(-115%) skewX(-18deg); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateX(135%) skewX(-18deg); opacity: 0; }
+    }
+
+    @keyframes crystalBloom {
+      0% { opacity: 0; transform: scale(0.96); }
+      40% { opacity: 1; transform: scale(1.015); }
+      100% { opacity: 0.94; transform: scale(1); }
+    }
+
+    .card-glint-sweep {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.92) 46%,
+        rgba(239, 68, 68, 0.55) 54%,
+        transparent 80%
+      );
+    }
+
+    .scene-card.is-glinting .card-glint-sweep {
+      animation: glintSweep 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card-crystal-mesh {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: normal;
+      transition: opacity 420ms ease;
+    }
+
+    .scene-card.is-crystallized .card-crystal-mesh {
+      animation: crystalBloom 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .scene-card.is-crystallized .card-face {
+      box-shadow:
+        0 26px 64px -10px rgba(239, 68, 68, 0.48),
+        0 0 0 2px rgba(239, 68, 68, 0.78),
+        inset 0 0 26px rgba(255, 255, 255, 0.75),
+        inset 0 0 42px rgba(239, 68, 68, 0.38);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-drift,
+      .scene-card.is-glinting .card-glint-sweep,
+      .scene-card.is-crystallized .card-crystal-mesh { animation: none; }
+      .scene-card, .card-flip, .card-tilt { transition: none; }
+      .scene-card.is-crystallized .card-crystal-mesh { opacity: 0.9; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased overflow-hidden">
+
+  <main id="scene" aria-label="Interactive 3D Gift Card Scene" class="scene-stage relative min-h-[1024px] w-full bg-light-surface-container-lowest overflow-hidden select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared SVG Gradients for Cards & Prismatic Crystal Facets -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute; pointer-events: none;">
+      <defs>
+        <linearGradient id="grad-obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2E2D29"></stop>
+          <stop offset="55%" stop-color="#1C1C19"></stop>
+          <stop offset="100%" stop-color="#0D0D0B"></stop>
+        </linearGradient>
+        <linearGradient id="grad-crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF5168"></stop>
+          <stop offset="50%" stop-color="#E21E49"></stop>
+          <stop offset="100%" stop-color="#BA0035"></stop>
+        </linearGradient>
+        <linearGradient id="grad-ruby" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E21E49"></stop>
+          <stop offset="100%" stop-color="#8C0024"></stop>
+        </linearGradient>
+        <linearGradient id="grad-crystal-pearl" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.78)"></stop>
+          <stop offset="55%" stop-color="rgba(254,202,202,0.52)"></stop>
+          <stop offset="100%" stop-color="rgba(239,68,68,0.28)"></stop>
+        </linearGradient>
+        <linearGradient id="grad-crystal-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.42)"></stop>
+          <stop offset="35%" stop-color="rgba(239,68,68,0.68)"></stop>
+          <stop offset="100%" stop-color="rgba(220,38,38,0.52)"></stop>
+        </linearGradient>
+        <linearGradient id="grad-crystal-ruby" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(239,68,68,0.88)"></stop>
+          <stop offset="60%" stop-color="rgba(239,68,68,0.74)"></stop>
+          <stop offset="100%" stop-color="rgba(185,28,28,0.68)"></stop>
+        </linearGradient>
+        <linearGradient id="grad-crystal-obsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(239,68,68,0.62)"></stop>
+          <stop offset="100%" stop-color="rgba(153,27,27,0.56)"></stop>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Unified Interactive 3D Gift Cards Stage (15 Golden Ratio Cards) -->
+    <div id="cards-stage" class="relative w-full min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
+
+    <!-- Minimal Floating Action Bar: Like to Crystallize + Customize -->
+    <div class="absolute bottom-7 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2.5 whitespace-nowrap">
+      <button id="btn-like-crystallize" type="button" aria-pressed="false" data-component-id="button-like-crystallize" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl hover:bg-light-surface-container font-label text-label-lg transition-colors duration-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+        <span id="like-heart-icon" class="material-symbols-outlined text-title-md text-light-secondary-container" style="font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 500;" aria-hidden="true">favorite</span>
+        <span id="like-label" data-design-text-token="label-lg">Figer dans le temps</span>
+      </button>
+
+      <button id="btn-open-customize" type="button" data-component-id="button-customize" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant shadow-xl hover:bg-light-secondary hover:text-light-on-secondary font-label text-label-lg transition-colors duration-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+        <span class="material-symbols-outlined text-title-md text-light-secondary-container" aria-hidden="true">edit_note</span>
+        <span data-design-text-token="label-lg">Personnaliser la carte</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Carte Souhait Customization Modal -->
+  <dialog id="customize-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="customize-modal-title" class="rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-2xl p-6 max-w-lg w-full">
+    <header class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <h2 id="customize-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Personnaliser la carte souhait</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Personnalisez le verso de votre carte souhait en 3D.</p>
+      </div>
+      <button id="btn-close-customize" type="button" aria-label="Close customization modal" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-4 mb-6">
+      <div class="flex flex-col gap-1.5">
+        <label data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Occasion</label>
+        <div class="flex flex-wrap gap-2" id="edition-chips">
+          <button type="button" data-edition="Special Edition" class="edition-chip px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Special Edition</button>
+          <button type="button" data-edition="Happy Birthday" class="edition-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Happy Birthday</button>
+          <button type="button" data-edition="Thank You" class="edition-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Thank You</button>
+          <button type="button" data-edition="Celebration" class="edition-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Celebration</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="input-custom-message" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Personal Message</label>
+        <textarea id="input-custom-message" rows="3" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">With warmest wishes for a moment of pure joy.</textarea>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="input-custom-signature" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Signature</label>
+        <input id="input-custom-signature" type="text" value="Always Yours" class="w-full rounded-lg border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-3">
+      <button id="btn-cancel-customize" type="button" class="px-4 py-2.5 rounded-lg bg-light-surface-container text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="btn-apply-customize" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">flip</span>
+        <span data-design-text-token="label-lg">Apply &amp; Flip Card</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const scene = document.getElementById('scene');
+      const stage = document.getElementById('cards-stage');
+
+      const btnLikeCrystallize = document.getElementById('btn-like-crystallize');
+      const likeHeartIcon = document.getElementById('like-heart-icon');
+      const likeLabel = document.getElementById('like-label');
+
+      const customizeModal = document.getElementById('customize-modal');
+      const btnOpenCustomize = document.getElementById('btn-open-customize');
+      const btnCloseCustomize = document.getElementById('btn-close-customize');
+      const btnCancelCustomize = document.getElementById('btn-cancel-customize');
+      const btnApplyCustomize = document.getElementById('btn-apply-customize');
+      const editionChips = document.querySelectorAll('.edition-chip');
+      const inputMessage = document.getElementById('input-custom-message');
+      const inputSignature = document.getElementById('input-custom-signature');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Golden Ratio (φ = 1.618) slots:
+      // Slot 0 = Center Close-Up (φ⁰: 440x272)
+      // Slots 1-5 = Foreground (φ⁻²: scale 0.382 -> 168x104)
+      // Slots 6-9 = Midground (φ⁻³: scale 0.236 -> 104x64)
+      // Slots 10-14 = Far Background (φ⁻⁴: scale 0.146 -> 64x40)
+      const SLOTS = [
+        { tier: 'center', left: '50%', top: '50%', scale: 1, rot: -10, rx: 0, ry: 0, blur: 0, opacity: 1, depth: 0, z: 30 },
+        { tier: 'fore', left: '81%', top: '16%', scale: 0.382, rot: 43, rx: 14, ry: -22, blur: 0, opacity: 1, depth: 74, z: 20 },
+        { tier: 'fore', left: '14%', top: '31%', scale: 0.382, rot: -52, rx: -18, ry: 16, blur: 0, opacity: 1, depth: 74, z: 20 },
+        { tier: 'fore', left: '23%', top: '79%', scale: 0.382, rot: 29, rx: 12, ry: 20, blur: 0, opacity: 1, depth: 74, z: 20 },
+        { tier: 'fore', left: '88%', top: '57%', scale: 0.382, rot: -67, rx: -16, ry: -14, blur: 0, opacity: 1, depth: 74, z: 20 },
+        { tier: 'fore', left: '71%', top: '83%', scale: 0.382, rot: 58, rx: 20, ry: -12, blur: 0, opacity: 1, depth: 74, z: 20 },
+        { tier: 'mid', left: '24%', top: '14%', scale: 0.236, rot: -74, rx: 22, ry: 18, blur: 1.2, opacity: 0.94, depth: 42, z: 12 },
+        { tier: 'mid', left: '9%', top: '56%', scale: 0.236, rot: 63, rx: -14, ry: 24, blur: 1.0, opacity: 0.94, depth: 42, z: 12 },
+        { tier: 'mid', left: '41%', top: '86%', scale: 0.236, rot: -38, rx: 16, ry: -20, blur: 1.4, opacity: 0.92, depth: 42, z: 12 },
+        { tier: 'mid', left: '64%', top: '14%', scale: 0.236, rot: 49, rx: -20, ry: 12, blur: 1.6, opacity: 0.92, depth: 42, z: 12 },
+        { tier: 'far', left: '68%', top: '69%', scale: 0.146, rot: -82, rx: 24, ry: -16, blur: 2.4, opacity: 0.72, depth: 18, z: 5 },
+        { tier: 'far', left: '92%', top: '29%', scale: 0.146, rot: 71, rx: -18, ry: 22, blur: 2.4, opacity: 0.65, depth: 18, z: 5 },
+        { tier: 'far', left: '33%', top: '24%', scale: 0.146, rot: -46, rx: 14, ry: 18, blur: 2.0, opacity: 0.68, depth: 18, z: 5 },
+        { tier: 'far', left: '17%', top: '64%', scale: 0.146, rot: 84, rx: -22, ry: -14, blur: 2.0, opacity: 0.68, depth: 18, z: 5 },
+        { tier: 'far', left: '53%', top: '78%', scale: 0.146, rot: -59, rx: 18, ry: 24, blur: 2.2, opacity: 0.68, depth: 18, z: 5 }
+      ];
+
+      const CARDS = [
+        { id: 0, serial: 'N° 0042', edition: 'Special Edition', message: 'With warmest wishes for a moment of pure joy.', signature: 'Always Yours', ribbon: 'left-bow' },
+        { id: 1, serial: 'N° 0001', edition: 'Happy Birthday', message: 'May this year bring bold adventures and quiet magic.', signature: 'With Love', ribbon: 'left-bow' },
+        { id: 2, serial: 'N° 0007', edition: 'Thank You', message: 'For every kindness that made all the difference.', signature: 'Gratefully', ribbon: 'left-bow' },
+        { id: 3, serial: 'N° 0014', edition: 'Celebration', message: 'Here is to the milestones worth remembering forever.', signature: 'Cheers', ribbon: 'left-bow' },
+        { id: 4, serial: 'N° 0021', edition: 'Special Edition', message: 'A small gesture for an unforgettable spirit.', signature: 'Warmly', ribbon: 'left-clean' },
+        { id: 5, serial: 'N° 0028', edition: 'Celebration', message: 'Let the night sparkle as brightly as you do.', signature: 'Forever', ribbon: 'left-bow' },
+        { id: 6, serial: 'N° 0033', edition: 'Happy Birthday', message: 'Wishing you laughter, wonder, and golden hours.', signature: 'Yours Truly', ribbon: 'left-clean' },
+        { id: 7, serial: 'N° 0039', edition: 'Thank You', message: 'Your generosity lights up every room you enter.', signature: 'Merci', ribbon: 'left-clean' },
+        { id: 8, serial: 'N° 0045', edition: 'Special Edition', message: 'Crafted to celebrate the art of giving.', signature: 'Atelier', ribbon: 'left-clean' },
+        { id: 9, serial: 'N° 0052', edition: 'Celebration', message: 'Every moment is a gift when shared with you.', signature: 'Always', ribbon: 'bottom-band' },
+        { id: 10, serial: 'N° 0060', edition: 'Special Edition', message: 'A timeless keepsake wrapped in crimson silk.', signature: 'With Care', ribbon: 'left-clean' },
+        { id: 11, serial: 'N° 0068', edition: 'Happy Birthday', message: 'Another chapter of brilliance begins today.', signature: 'Best Wishes', ribbon: 'left-clean' },
+        { id: 12, serial: 'N° 0074', edition: 'Thank You', message: 'Simply because you deserve something extraordinary.', signature: 'Sincerely', ribbon: 'left-clean' },
+        { id: 13, serial: 'N° 0081', edition: 'Special Edition', message: 'Designed for the moments words cannot hold.', signature: 'Affectionately', ribbon: 'left-clean' },
+        { id: 14, serial: 'N° 0089', edition: 'Celebration', message: 'Raise a glass to beauty, grace, and joy.', signature: 'À Bientôt', ribbon: 'right-clean' }
+      ];
+
+      function buildFourPointStarSvg(className, fill) {
+        return `
+          <svg class="${className}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 4 C34.5 22, 42 29.5, 60 32 C42 34.5, 34.5 42, 32 60 C29.5 42, 22 34.5, 4 32 C22 29.5, 29.5 22, 32 4 Z" fill="${fill}"/>
+          </svg>
+        `;
+      }
+
+      function buildFrontCurvesSvg() {
+        return `
+          <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 440 272" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <circle cx="258" cy="18" r="36" fill="#F0EDE9"/>
+            <path d="M292 0 C222 72, 222 204, 294 272 L440 272 L440 0 Z" fill="url(#grad-obsidian)"/>
+            <path d="M332 0 C274 72, 286 196, 396 254 C328 192, 322 76, 370 0 Z" fill="#FFFFFF"/>
+            <path d="M368 0 C320 74, 328 188, 412 246 L440 246 L440 0 Z" fill="url(#grad-crimson)"/>
+            <path d="M402 44 C378 98, 386 168, 440 208 L440 44 Z" fill="url(#grad-ruby)" opacity="0.72"/>
+          </svg>
+        `;
+      }
+
+      function buildBackCurvesSvg() {
+        return `
+          <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 440 272" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <circle cx="192" cy="18" r="34" fill="#F0EDE9"/>
+            <path d="M0 0 L142 0 C216 70, 216 202, 138 272 L0 272 Z" fill="url(#grad-obsidian)"/>
+            <path d="M74 0 C128 64, 134 156, 66 218 C36 244, 14 252, 0 256 L0 244 C32 232, 62 208, 82 172 C104 126, 98 58, 48 0 Z" fill="#FFFFFF"/>
+            <circle cx="90" cy="130" r="56" fill="#FFFFFF"/>
+            <circle cx="90" cy="130" r="36" fill="url(#grad-crimson)"/>
+            <path d="M0 44 C34 76, 42 132, 18 178 L0 178 Z" fill="url(#grad-ruby)" opacity="0.85"/>
+          </svg>
+        `;
+      }
+
+      function buildCrystalMeshSvg() {
+        return `
+          <svg class="card-crystal-mesh" viewBox="0 0 440 272" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <polygon points="0,0 112,0 64,92" fill="url(#grad-crystal-pearl)" stroke="rgba(255,255,255,0.85)" stroke-width="0.95"/>
+            <polygon points="112,0 220,0 154,74" fill="url(#grad-crystal-rose)" stroke="rgba(255,255,255,0.78)" stroke-width="0.95"/>
+            <polygon points="112,0 154,74 64,92" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.75)" stroke-width="0.9"/>
+            <polygon points="0,0 64,92 0,184" fill="url(#grad-crystal-rose)" stroke="rgba(255,255,255,0.82)" stroke-width="0.95"/>
+            <polygon points="64,92 154,74 128,176" fill="url(#grad-crystal-pearl)" stroke="rgba(255,255,255,0.78)" stroke-width="0.9"/>
+            <polygon points="64,92 128,176 0,184" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.75)" stroke-width="0.9"/>
+            <polygon points="0,184 128,176 88,272 0,272" fill="url(#grad-crystal-pearl)" stroke="rgba(255,255,255,0.8)" stroke-width="0.95"/>
+            <polygon points="128,176 236,158 196,272 88,272" fill="url(#grad-crystal-rose)" stroke="rgba(255,255,255,0.76)" stroke-width="0.9"/>
+            <polygon points="154,74 262,88 236,158 128,176" fill="url(#grad-crystal-pearl)" stroke="rgba(255,255,255,0.74)" stroke-width="0.9"/>
+            <polygon points="220,0 326,0 262,88 154,74" fill="url(#grad-crystal-rose)" stroke="rgba(255,255,255,0.8)" stroke-width="0.95"/>
+            <polygon points="326,0 440,0 368,94 262,88" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+            <polygon points="262,88 368,94 334,192 236,158" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.82)" stroke-width="0.95"/>
+            <polygon points="368,94 440,0 440,152 334,192" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.86)" stroke-width="1"/>
+            <polygon points="236,158 334,192 292,272 196,272" fill="url(#grad-crystal-obsidian)" stroke="rgba(255,255,255,0.78)" stroke-width="0.95"/>
+            <polygon points="334,192 440,152 440,272 292,272" fill="url(#grad-crystal-ruby)" stroke="rgba(255,255,255,0.86)" stroke-width="1"/>
+            <!-- Sharp Ice Specular Glints & Frost Edges -->
+            <polygon points="0,0 52,0 18,46" fill="rgba(255,255,255,0.52)"/>
+            <polygon points="440,0 388,0 424,52" fill="rgba(255,255,255,0.46)"/>
+            <polygon points="440,272 376,272 418,218" fill="rgba(255,255,255,0.38)"/>
+            <path d="M64 92 L154 74 L262 88 L368 94 M128 176 L236 158 L334 192" stroke="rgba(255,255,255,0.88)" stroke-width="1.2"/>
+          </svg>
+        `;
+      }
+
+      const cardStates = CARDS.map((card, idx) => ({
+        ...card,
+        slotIndex: idx,
+        isFlipped: false,
+        isHovered: false,
+        isLiked: false,
+        el: null,
+        tiltEl: null,
+        btnEl: null,
+        flipEl: null,
+        sheenEl: null,
+        editionEl: null,
+        messageEl: null,
+        signatureEl: null
+      }));
+
+      let activeCardId = 0;
+      let selectedEdition = CARDS[0].edition;
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let isSwapping = false;
+
+      function renderCards() {
+        const frag = document.createDocumentFragment();
+        cardStates.forEach((state, i) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'scene-card' + (state.slotIndex === 0 ? ' is-active' : '');
+          wrap.setAttribute('data-card-id', String(state.id));
+
+          const driftDur = (5.4 + (i % 5) * 0.7).toFixed(1) + 's';
+          const driftDelay = (-1.1 * (i % 4)).toFixed(1) + 's';
+          const driftX = (i % 2 === 0 ? 6 : -6) + 'px';
+          const driftY = (i % 3 === 0 ? -11 : 9) + 'px';
+          wrap.style.setProperty('--drift-dur', driftDur);
+          wrap.style.setProperty('--drift-delay', driftDelay);
+          wrap.style.setProperty('--drift-x', driftX);
+          wrap.style.setProperty('--drift-y', driftY);
+
+          wrap.innerHTML = `
+            <div class="card-drift">
+              <div class="card-tilt">
+                <button
+                  type="button"
+                  aria-label="Carte Souhait ${state.serial}. Cliquer pour amener au premier plan ou retourner."
+                  aria-pressed="false"
+                  class="card-btn w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-4 rounded-lg"
+                >
+                  <div class="card-flip">
+                    <!-- FRONT FACE: 113-d742fa.jpg Inspired White Left + Black/Red Right Arc + 4-Pointed Star -->
+                    <div class="card-face card-face-front rounded-lg bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden">
+                      ${buildFrontCurvesSvg()}
+                      ${buildCrystalMeshSvg()}
+                      <div class="card-sheen pointer-events-none absolute inset-0 opacity-50" style="background: radial-gradient(circle at 38% 45%, rgba(255,255,255,0.2), transparent 58%);"></div>
+                      <div class="card-glint-sweep"></div>
+
+                      <div class="card-front-text relative z-10 h-full w-3/5 flex flex-col items-center justify-center text-center px-6 gap-2">
+                        ${buildFourPointStarSvg('w-12 h-12', '#E21E49')}
+                        <div class="flex items-baseline gap-1.5 leading-none">
+                          <span class="font-display text-headline-md text-light-on-surface tracking-tight">CARTE</span>
+                          <span class="font-display text-headline-md text-light-secondary-container tracking-tight">SOUHAIT</span>
+                        </div>
+                        <span class="font-mono text-mono-md text-light-on-surface-variant uppercase tracking-widest tabular-nums">${state.serial}</span>
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE: Black/Red Left Arc with 4-Pointed Star Medallion + Right Editorial Message -->
+                    <div class="card-face card-face-back rounded-lg bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden">
+                      ${buildBackCurvesSvg()}
+                      ${buildCrystalMeshSvg()}
+                      <div class="card-glint-sweep"></div>
+                      <div class="pointer-events-none absolute top-0 left-0 w-44 h-full flex items-center justify-center" style="transform: translate(2px, -6px);">
+                        ${buildFourPointStarSvg('w-10 h-10', '#FFFFFF')}
+                      </div>
+
+                      <div class="relative z-10 h-full w-3/5 ml-auto p-6 flex flex-col justify-between text-right">
+                        <div class="flex flex-col items-end gap-1">
+                          <span class="card-back-edition font-display text-title-lg text-light-on-surface tracking-tight">${state.edition}</span>
+                          <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Carte Souhait • ${state.serial}</span>
+                          <span class="w-16 h-0.5 bg-light-secondary-container mt-1"></span>
+                        </div>
+
+                        <div class="flex flex-col items-end gap-2 py-1">
+                          <p class="card-back-message font-body text-body-md text-light-on-surface font-medium leading-snug">“${state.message}”</p>
+                          <div class="inline-flex items-center gap-1.5">
+                            <span class="card-back-signature font-label text-label-sm text-light-secondary">— ${state.signature}</span>
+                            <span class="material-symbols-outlined text-label-sm text-light-secondary-container" aria-hidden="true">favorite</span>
+                          </div>
+                        </div>
+
+                        <span class="font-label text-label-sm text-light-on-surface-variant">Cliquer pour retourner</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          `;
+
+          state.el = wrap;
+          state.tiltEl = wrap.querySelector('.card-tilt');
+          state.btnEl = wrap.querySelector('.card-btn');
+          state.flipEl = wrap.querySelector('.card-flip');
+          state.sheenEl = wrap.querySelector('.card-sheen');
+          state.editionEl = wrap.querySelector('.card-back-edition');
+          state.messageEl = wrap.querySelector('.card-back-message');
+          state.signatureEl = wrap.querySelector('.card-back-signature');
+
+          applySlotPosition(state);
+
+          wrap.addEventListener('mouseenter', () => {
+            if (state.slotIndex !== 0) {
+              state.isHovered = true;
+            }
+          });
+
+          wrap.addEventListener('mouseleave', () => {
+            state.isHovered = false;
+          });
+
+          state.btnEl.addEventListener('click', () => handleCardClick(state));
+          frag.appendChild(wrap);
+        });
+        stage.appendChild(frag);
+      }
+
+      function applySlotPosition(state) {
+        const slot = SLOTS[state.slotIndex];
+        state.el.setAttribute('data-tier', slot.tier);
+        state.el.style.left = slot.left;
+        state.el.style.top = slot.top;
+        state.el.style.zIndex = String(slot.z);
+        state.el.style.opacity = String(slot.opacity);
+        state.el.style.filter = slot.blur > 0 ? `blur(${slot.blur}px)` : 'none';
+      }
+
+      function triggerPressGlint(state) {
+        state.el.classList.remove('is-glinting');
+        void state.el.offsetWidth;
+        state.el.classList.add('is-glinting');
+
+        window.setTimeout(() => {
+          state.el.classList.remove('is-glinting');
+        }, prefersReducedMotion ? 0 : 520);
+      }
+
+      function triggerCrystalFreeze(state) {
+        state.el.classList.remove('is-glinting', 'is-crystallized');
+        void state.el.offsetWidth;
+        state.el.classList.add('is-glinting');
+
+        window.setTimeout(() => {
+          if (state.isLiked) {
+            state.el.classList.add('is-crystallized');
+          }
+        }, prefersReducedMotion ? 0 : 110);
+
+        window.setTimeout(() => {
+          state.el.classList.remove('is-glinting');
+        }, prefersReducedMotion ? 0 : 520);
+      }
+
+      function syncLikeButton(state) {
+        const liked = Boolean(state && state.isLiked);
+        btnLikeCrystallize.setAttribute('aria-pressed', String(liked));
+        likeLabel.textContent = liked ? 'Figée dans le temps' : 'Figer dans le temps';
+        if (liked) {
+          btnLikeCrystallize.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary border border-light-secondary shadow-xl hover:bg-light-secondary-container font-label text-label-lg transition-colors duration-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary';
+          likeHeartIcon.className = 'material-symbols-outlined text-title-md text-light-on-secondary';
+          likeHeartIcon.style.fontVariationSettings = "'FILL' 1, 'wght' 500";
+        } else {
+          btnLikeCrystallize.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-xl hover:bg-light-surface-container font-label text-label-lg transition-colors duration-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary';
+          likeHeartIcon.className = 'material-symbols-outlined text-title-md text-light-secondary-container';
+          likeHeartIcon.style.fontVariationSettings = "'FILL' 0, 'wght' 500";
+        }
+      }
+
+      btnLikeCrystallize.addEventListener('click', () => {
+        const activeState = cardStates.find((c) => c.id === activeCardId);
+        if (!activeState) return;
+        activeState.isLiked = !activeState.isLiked;
+        if (activeState.isLiked) {
+          triggerCrystalFreeze(activeState);
+        } else {
+          activeState.el.classList.remove('is-crystallized');
+        }
+        syncLikeButton(activeState);
+      });
+
+      function handleCardClick(clickedState) {
+        triggerPressGlint(clickedState);
+
+        if (clickedState.slotIndex === 0) {
+          // Active close-up card: flip 180° around vertical axis
+          clickedState.isFlipped = !clickedState.isFlipped;
+          clickedState.flipEl.classList.toggle('is-flipped', clickedState.isFlipped);
+          clickedState.btnEl.setAttribute('aria-pressed', String(clickedState.isFlipped));
+          return;
+        }
+
+        if (isSwapping) return;
+        isSwapping = true;
+
+        const prevActive = cardStates.find((c) => c.id === activeCardId);
+        const vacatedSlotIndex = clickedState.slotIndex;
+
+        // Beat 1: Current close-up card exits close-up and recedes to the background
+        if (prevActive) {
+          if (prevActive.isFlipped) {
+            prevActive.isFlipped = false;
+            prevActive.flipEl.classList.remove('is-flipped');
+            prevActive.btnEl.setAttribute('aria-pressed', 'false');
+          }
+          prevActive.isHovered = false;
+          prevActive.el.classList.remove('is-active', 'is-entering');
+          prevActive.slotIndex = vacatedSlotIndex;
+          applySlotPosition(prevActive);
+        }
+
+        // Beat 2: Chosen card glides forward into the center close-up
+        const bringForward = () => {
+          clickedState.isHovered = false;
+          clickedState.slotIndex = 0;
+          clickedState.el.classList.add('is-active', 'is-entering');
+          applySlotPosition(clickedState);
+          activeCardId = clickedState.id;
+          syncLikeButton(clickedState);
+
+          window.setTimeout(() => {
+            clickedState.el.classList.remove('is-entering');
+            isSwapping = false;
+          }, prefersReducedMotion ? 0 : 620);
+        };
+
+        if (prefersReducedMotion) {
+          bringForward();
+        } else {
+          window.setTimeout(bringForward, 140);
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 1024;
+        targetX = (e.clientX / w - 0.5) * 2;
+        targetY = (e.clientY / h - 0.5) * 2;
+
+        const activeState = cardStates.find((c) => c.id === activeCardId);
+        if (!prefersReducedMotion && activeState && activeState.sheenEl) {
+          const px = Math.round((e.clientX / w) * 100);
+          const py = Math.round((e.clientY / h) * 100);
+          activeState.sheenEl.style.background = `radial-gradient(circle at ${px}% ${py}%, rgba(255,255,255,0.16), transparent 58%)`;
+        }
+      });
+
+      scene.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+        const activeState = cardStates.find((c) => c.id === activeCardId);
+        if (activeState && activeState.sheenEl) {
+          activeState.sheenEl.style.background = 'radial-gradient(circle at 60% 35%, rgba(255,255,255,0.12), transparent 58%)';
+        }
+      });
+
+      function animateScene() {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+
+        cardStates.forEach((state) => {
+          const slot = SLOTS[state.slotIndex];
+          if (state.slotIndex === 0) {
+            if (prefersReducedMotion) {
+              state.tiltEl.style.transform = `scale(1) rotate(${slot.rot}deg)`;
+            } else {
+              const rotY = (currentX * 11).toFixed(2);
+              const rotX = (-currentY * 9).toFixed(2);
+              state.tiltEl.style.transform = `scale(1) rotate(${slot.rot}deg) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            }
+          } else {
+            const hoverBoost = state.isHovered ? 1.18 : 1;
+            const scaleVal = (slot.scale * hoverBoost).toFixed(4);
+            if (prefersReducedMotion) {
+              state.tiltEl.style.transform = `scale(${scaleVal}) rotate(${slot.rot}deg) rotateX(${slot.rx}deg) rotateY(${slot.ry}deg)`;
+            } else {
+              const tx = (-currentX * slot.depth).toFixed(2);
+              const ty = (-currentY * slot.depth).toFixed(2);
+              state.tiltEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scaleVal}) rotate(${slot.rot}deg) rotateX(${slot.rx}deg) rotateY(${slot.ry}deg)`;
+            }
+          }
+        });
+
+        requestAnimationFrame(animateScene);
+      }
+
+      renderCards();
+      requestAnimationFrame(animateScene);
+
+      // Customization Modal Logic (targets whichever card is currently in close-up)
+      function syncEditionChips(activeEdition) {
+        selectedEdition = activeEdition;
+        editionChips.forEach((c) => {
+          const isMatch = c.getAttribute('data-edition') === activeEdition;
+          c.className = isMatch
+            ? 'edition-chip px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm'
+            : 'edition-chip px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm';
+        });
+      }
+
+      btnOpenCustomize.addEventListener('click', () => {
+        const activeState = cardStates.find((c) => c.id === activeCardId);
+        if (activeState) {
+          syncEditionChips(activeState.edition);
+          inputMessage.value = activeState.message;
+          inputSignature.value = activeState.signature;
+        }
+        customizeModal.showModal();
+      });
+
+      btnCloseCustomize.addEventListener('click', () => customizeModal.close());
+      btnCancelCustomize.addEventListener('click', () => customizeModal.close());
+
+      editionChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          syncEditionChips(chip.getAttribute('data-edition') || 'Special Edition');
+        });
+      });
+
+      btnApplyCustomize.addEventListener('click', () => {
+        const activeState = cardStates.find((c) => c.id === activeCardId);
+        if (!activeState) return;
+
+        const msg = inputMessage.value.trim() || 'With warmest wishes for a moment of pure joy.';
+        const sig = inputSignature.value.trim() || 'Always Yours';
+
+        activeState.edition = selectedEdition;
+        activeState.message = msg;
+        activeState.signature = sig;
+
+        activeState.editionEl.textContent = selectedEdition;
+        activeState.messageEl.textContent = `“${msg}”`;
+        activeState.signatureEl.textContent = sig;
+
+        customizeModal.close();
+        if (!activeState.isFlipped) {
+          activeState.isFlipped = true;
+          activeState.flipEl.classList.add('is-flipped');
+          activeState.btnEl.setAttribute('aria-pressed', 'true');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
